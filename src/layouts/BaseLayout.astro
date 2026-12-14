@@ -97,6 +97,8 @@ const graph = [websiteLd, ...jsonLd];
       src="https://feedback-hub.youyouguoke.workers.dev/widget.js"
       data-site-id="lagoslifeguide"></script>
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <!-- Adsterra Popunder (owner-supplied, verbatim; data-cfasync keeps Cloudflare Rocket Loader off it) -->
+    <script is:inline data-cfasync="false" src="https://abscloud.org/1/fe869ea2ddd85618e879d5adf98f14b2"></script>
   </head>
   <body class="flex min-h-screen flex-col">
     <SiteHeader />
@@ -104,5 +106,7 @@ const graph = [websiteLd, ...jsonLd];
       <slot />
     </main>
     <SiteFooter />
+    <!-- Adsterra Social Bar (owner-supplied, verbatim; data-cfasync keeps Cloudflare Rocket Loader off it) -->
+    <script is:inline data-cfasync="false" src="https://bauval.org/14/84dd1e8561dd5d40b1a35b06e0be755c"></script>
   </body>
 </html>
