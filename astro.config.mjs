@@ -40,6 +40,17 @@ function lastmodFor(url) {
 // https://astro.build/config
 export default defineConfig({
   site: "https://lagoslifeguide.app",
+  // Adsterra ad slot key: injected only from environment / hosting secrets, never committed.
+  env: {
+    schema: {
+      ADSTERRA_AD_KEY: {
+        type: "string",
+        optional: true,
+        context: "server",
+        access: "secret",
+      },
+    },
+  },
   integrations: [
     sitemap({
       serialize(item) {
