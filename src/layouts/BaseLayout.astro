@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import AdsterraSlot from "../components/AdsterraSlot.astro";
 
 interface Props {
   title: string;
@@ -100,6 +101,7 @@ const graph = [websiteLd, ...jsonLd];
   </head>
   <body class="flex min-h-screen flex-col">
     <SiteHeader />
+    <AdsterraSlot />
     <main class="flex-1">
       <slot />
     </main>
