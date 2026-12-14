@@ -1,0 +1,22 @@
+---
+import { ADSTERRA_AD_KEY } from "astro:env/server";
+
+/**
+ * AdsterraSlot — renders an Adsterra ad slot on every page.
+ *
+ * The slot key is injected only from environment / hosting secrets
+ * (astro:env secret ADSTERRA_AD_KEY, declared in astro.config.mjs).
+ * No key is ever hardcoded here. When the secret is missing (e.g. local
+ * dev or preview without configuration), this component renders nothing.
+ */
+const adKey = ADSTERRA_AD_KEY?.trim() || "";
+---
+
+{
+  adKey && (
+    <aside class="adsterra-slot mx-auto w-full max-w-[1280px] px-margin md:px-margin-tablet lg:px-margin-desktop" aria-label="Advertisement">
+      <script async src={`https://www.highperformanceformat.com/${adKey}`} data-adsterra-key={adKey} />
+      <div id={`container-${adKey}`} class="min-h-[90px]" />
+    </aside>
+  )
+}
