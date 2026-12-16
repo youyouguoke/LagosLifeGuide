@@ -1,0 +1,55 @@
+# Production deploy of https://lagoslifeguide.app (Cloudflare Pages).
+# Runs the repository's checks, builds the static Astro output (dist/) and
+# publishes it. The Adsterra ad slot key comes only from the repository's
+# ADSTERRA_AD_KEY secret and is never committed to any file.
+
+name: Deploy Production
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Check, test, build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          ADSTERRA_AD_KEY: ${{ secrets.ADsterra_AD_KEY }}
+
+      # Pull requests only verify the build; only a push to main goes live.
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name == 'push'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=lagoslifeguide
