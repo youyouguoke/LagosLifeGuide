@@ -1,6 +1,10 @@
 ---
 import { ADSTERRA_AD_KEY } from "astro:env/server";
 
+// Fallback to the raw build-time env var (same secret name) so the component
+// never breaks if the astro:env schema entry is ever renamed or removed.
+const rawEnvKey = import.meta.env.ADSTERRA_AD_KEY;
+
 /**
  * AdsterraSlot — renders an Adsterra ad slot on every page.
  *
@@ -9,7 +13,7 @@ import { ADSTERRA_AD_KEY } from "astro:env/server";
  * No key is ever hardcoded here. When the secret is missing (e.g. local
  * dev or preview without configuration), this component renders nothing.
  */
-const adKey = ADSTERRA_AD_KEY?.trim() || "";
+const adKey = (ADSTERRA_AD_KEY ?? (typeof rawEnvKey === "string" ? rawEnvKey : ""))?.trim() || "";
 ---
 
 {
